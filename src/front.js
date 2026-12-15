@@ -4,8 +4,27 @@ const create_btn = document.getElementById("create-btn");
 const container = document.getElementById("form-container1");
 const add_btn = document.getElementById("add-btn");
 const input_group_1 = document.getElementById("input-group-1");
+
+const editorView = document.getElementById("editor-view");
+const printView = document.getElementById("print-view");
+const previewFrame = document.getElementById("preview");
+const openPdfTab = document.getElementById("open-pdf-tab");
+const printPdfBtn = document.getElementById("print-pdf-btn");
+const backToEditBtn = document.getElementById("back-to-edit-btn");
+
 let grids = 1;
 let currentPreviewUrl = null;
+let currentPdfBlob = null;
+
+function showPrintView() {
+  if (editorView) editorView.style.display = "none";
+  if (printView) printView.style.display = "block";
+}
+
+function showEditorView() {
+  if (printView) printView.style.display = "none";
+  if (editorView) editorView.style.display = "block";
+}
 
 add_btn?.addEventListener("click", () => {
   grids += 1;
@@ -54,6 +73,7 @@ container?.addEventListener("click", (event) => {
 
   payList.appendChild(payClone);
 });
+
 function formatMonthPay(group) {
   if (!group) return "";
 
@@ -67,7 +87,8 @@ function formatMonthPay(group) {
     })
     .filter((line) => line !== "")
     .join("\n");
-};
+}
+
 function formatMonthPart(box, isRange, singleSelector, fromSelector, toSelector) {
   if (!box) return "";
 
@@ -82,7 +103,8 @@ function formatMonthPart(box, isRange, singleSelector, fromSelector, toSelector)
 
   const singleVal = box.querySelector(singleSelector)?.value ?? "";
   return singleVal ? `${singleVal}月` : "";
-};
+}
+
 function parseNumber(value) {
   const cleaned = String(value ?? "").replace(/,/g, "").trim();
   const num = Number(cleaned);
@@ -104,6 +126,7 @@ function calcTotalMonthPay(containerSelector = "#form-container1") {
 
   return total;
 }
+
 function collectFormData() {
   const baseForm = document.getElementById("baseForm");
 
@@ -158,7 +181,6 @@ function collectFormData() {
     ]);
   });
 
-  // すべてのグループ行を追加したあとに、最後の行（4行目など）として合計行を追加する
   const totalMonthPay = calcTotalMonthPay("#form-container1");
   if (rows.length > 0 && totalMonthPay > 0) {
     rows.push([
@@ -176,7 +198,6 @@ function collectFormData() {
 }
 
 create_btn?.addEventListener("click", async () => {
-  const previewFrame = document.getElementById("preview");
   if (!previewFrame) return;
 
   const formData = collectFormData();
@@ -187,55 +208,38 @@ create_btn?.addEventListener("click", async () => {
   if (currentPreviewUrl) {
     URL.revokeObjectURL(currentPreviewUrl);
   }
+  currentPdfBlob = blob;
   currentPreviewUrl = nextUrl;
+
   previewFrame.src = nextUrl;
-});
-const editorView = document.getElementById("editor-view");
-const printView = document.getElementById("print-view");
-const previewFrame = document.getElementById("preview");
-const openPdfTab = document.getElementById("open-pdf-tab");
-const printPdfBtn = document.getElementById("print-pdf-btn");
-const backToEditBtn = document.getElementById("back-to-edit-btn");
-
-function showPrintView() {
-  if (editorView) editorView.style.display = "none";
-  if (printView) printView.style.display = "block";
-}
-
-function showEditorView() {
-  if (printView) printView.style.display = "none";
-  if (editorView) editorView.style.display = "block";
-}
-
-create_btn?.addEventListener("click", async () => {
-  if (!previewFrame) return;
-
-  const formData = collectFormData();
-  const doc = await main(formData);
-  const blob = doc.output("blob");
-  const nextUrl = URL.createObjectURL(blob);
-
-  if (currentPreviewUrl) {
-    URL.revokeObjectURL(currentPreviewUrl);
+  if (openPdfTab) {
+    openPdfTab.href = nextUrl;
+    openPdfTab.target = "_blank";
+    openPdfTab.rel = "noopener";
   }
-  currentPreviewUrl = nextUrl;
-
-  previewFrame.src = nextUrl;
-  if (openPdfTab) openPdfTab.href = nextUrl;
 
   showPrintView();
 });
 
-printPdfBtn?.addEventListener("click", () => {
+printPdfBtn?.addEventListener("click", async () => {
   try {
-    previewFrame?.contentWindow?.focus();
-    previewFrame?.contentWindow?.print();
-  } catch (err) {
-    // ブラウザやPDFビューア側で直接印刷できない場合の保険として別タブで開く
-    if (currentPreviewUrl) {
-      window.open(currentPreviewUrl, "_blank", "noopener");
+    if (previewFrame?.contentWindow) {
+      previewFrame.contentWindow.focus();
+      previewFrame.contentWindow.print();
+      return;
     }
-    console.error(err);
+  } catch (err) {
+    console.warn("iframe print fallback:", err);
+  }
+
+  // Electron環境などでiframe印刷が効かない場合
+  if (window.electronAPI?.printCurrentPage) {
+    await window.electronAPI.printCurrentPage();
+    return;
+  }
+
+  if (currentPreviewUrl) {
+    window.open(currentPreviewUrl, "_blank", "noopener");
   }
 });
 

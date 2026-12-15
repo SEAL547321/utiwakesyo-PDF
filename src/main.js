@@ -298,11 +298,10 @@ async function main(formData = {}) {
   const displayEndDays = baseInfo.endDays || enddays;
   const rows = Array.isArray(formData.rows) ? formData.rows : [];
 
-  // ① Noto Serif JPを読み込む
-  const response = await fetch("/fonts/NotoSerifJP-VariableFont_wght.ttf");
-
+  const fontUrl = new URL("../public/fonts/NotoSerifJP-VariableFont_wght.ttf", import.meta.url).href;
+  const response = await fetch(fontUrl);
   if (!response.ok) {
-    throw new Error("フォントを読み込めませんでした");
+    throw new Error(`フォントの読み込みに失敗しました: ${response.status}`);
   }
 
   const fontBuffer = await response.arrayBuffer();

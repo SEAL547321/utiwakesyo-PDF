@@ -13,7 +13,6 @@ function setupAutoUpdater() {
     return;
   }
 
-  // 更新の進捗やエラーをログ・画面へ渡せるようにする
   autoUpdater.on("error", (err) => {
     console.error("Update error:", err);
   });
@@ -50,6 +49,11 @@ function createWindow() {
     }
   });
 
+  // 別ウィンドウ（PDF表示やポップアップ）を許可する
+  win.webContents.setWindowOpenHandler(() => {
+    return { action: "allow" };
+  });
+
   mainWindow = win;
 
   if (isDev) {
@@ -68,6 +72,19 @@ ipcMain.handle("check-for-updates", async () => {
     status: "checked",
     version: result?.updateInfo?.version ?? null
   };
+});
+
+// 印刷ダイアログを開くためのIPC
+ipcMain.handle("print-current-page", async () => {
+  if (!mainWindow) return { ok: false };
+  return new Promise((resolve) => {
+    mainWindow.webContents.print(
+      { silent: false, printBackground: true },
+      (success, failureReason) => {
+        resolve({ ok: success, reason: failureReason || "" });
+      }
+    );
+  });
 });
 
 app.whenReady().then(() => {
