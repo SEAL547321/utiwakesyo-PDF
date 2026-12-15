@@ -1,0 +1,250 @@
+/* 全体の基本設定（文字を大きく、行間を広く） */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #111111;
+  background-color: #f4f6f9;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+/* 見出し */
+h1 {
+  font-size: 28px;
+  text-align: center;
+  background-color: #1a4f8b;
+  color: #ffffff;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+h2, h3 {
+  font-size: 22px;
+  color: #1a4f8b;
+  border-left: 6px solid #1a4f8b;
+  padding-left: 12px;
+  margin-top: 28px;
+  margin-bottom: 16px;
+}
+
+/* 基本情報のエリア */
+#baseInfo {
+  background-color: #ffffff;
+  border: 2px solid #999999;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+#baseInfo h2 {
+  margin-top: 0;
+}
+
+/* 各入力グループ（1件ごとのカード） */
+.input-group {
+  background-color: #ffffff;
+  border: 3px solid #4a6b8c;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.input-group > div,
+#baseForm > div {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed #cccccc;
+}
+
+/* ラベル（項目名） */
+label {
+  font-weight: bold;
+  font-size: 18px;
+  display: inline-block;
+  margin-right: 8px;
+  margin-bottom: 4px;
+  cursor: pointer;
+}
+
+/* テキスト入力欄とプルダウン */
+input[type="text"],
+select {
+  font-size: 18px;
+  padding: 12px 14px;
+  border: 2px solid #666666;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #000000;
+  margin-bottom: 12px;
+  min-height: 48px;
+}
+
+/* プレースホルダー（薄く見えづらくならないよう少し濃く） */
+input[type="text"]::placeholder {
+  color: #666666;
+}
+
+/* 選択中（フォーカス時）に黄色い枠で強調 */
+input[type="text"]:focus,
+select:focus {
+  outline: none;
+  border-color: #005fcc;
+  background-color: #fffdf0;
+  box-shadow: 0 0 0 3px rgba(0, 95, 204, 0.25);
+}
+
+/* 基本情報や住所などの横幅広めの入力欄 */
+#baseForm input[type="text"],
+.home-other,
+.how-use,
+.where-address,
+.your-address {
+  width: 100%;
+  display: block;
+}
+
+/* ラジオボタンを大きく */
+input[type="radio"] {
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
+  margin-right: 6px;
+  cursor: pointer;
+}
+
+.select-kinds-start label,
+.select-kinds-end label {
+  margin-right: 20px;
+  padding: 6px 10px;
+  background-color: #eef3f8;
+  border-radius: 6px;
+}
+
+/* 月の範囲選択（横並びで見やすく） */
+.radio-single-start,
+.radio-range-start,
+.radio-single-end,
+.radio-range-end {
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+}
+
+.radio-range-start p,
+.radio-range-end p {
+  display: inline-block;
+  margin: 0 8px;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+/* 月額・倍数の並び */
+.pay-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  background-color: #f8f9fa;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.pay-item input.month-pay {
+  width: 180px;
+  margin-bottom: 0;
+}
+
+.pay-item select.multiplier {
+  width: 100px;
+  margin-bottom: 0;
+}
+
+.years-pay,
+.thank-pay {
+  width: 220px;
+}
+
+/* ボタン共通設定 */
+button,
+#open-pdf-tab {
+  font-size: 18px;
+  font-weight: bold;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+button:hover,
+#open-pdf-tab:hover {
+  opacity: 0.85;
+}
+
+/* 月額を追加ボタン */
+.add-pay-btn {
+  background-color: #2b6cb0;
+  color: #ffffff;
+}
+
+/* グループを追加ボタン */
+#add-btn {
+  background-color: #2f855a;
+  color: #ffffff;
+  width: 100%;
+  font-size: 20px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+/* 作成ボタン（一番目立つように大きく） */
+#create-btn {
+  background-color: #1a4f8b;
+  color: #ffffff;
+  width: 100%;
+  font-size: 22px;
+  padding: 18px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* 削除ボタン（誤押し防止のため少し控えめな位置・赤色） */
+.remove-btn {
+  background-color: #c53030;
+  color: #ffffff;
+  font-size: 16px;
+  padding: 10px 20px;
+  margin-top: 8px;
+}
+
+/* プレビュー・印刷画面のボタン */
+#back-to-edit-btn {
+  background-color: #555555;
+  color: #ffffff;
+  margin-right: 8px;
+}
+
+#print-pdf-btn {
+  background-color: #1a4f8b;
+  color: #ffffff;
+  margin-right: 8px;
+}
+
+#open-pdf-tab {
+  background-color: #2f855a;
+  color: #ffffff;
+}

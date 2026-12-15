@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="jp">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="src/front.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>utiwakesyo-pdf</title>
+  </head>
+  
+  <body>
+    <h1>不動産所得の収入の内訳書</h1>
+    <div id="baseInfo">
+      <h2>不動産情報</h2>
+        <form id="baseForm">
+          <input type="text" name="base_address" placeholder="住所">
+          <input type="text" name="base_name" placeholder="氏名">
+          <input type="text" name="base_number" placeholder="番号">
+        
+          <div>
+            <label for="start_days">自：</label>
+            <input type="text" id="start_days" name="start_days" placeholder="令和8年1月1日">
+          </div>
+          <div>
+            <label for="end_days">至：</label>
+            <input type="text" id="end_days" name="end_days" placeholder="令和8年12月31日">
+          </div>
+        </form>
+    </div>
+    <div>
+      <h3>内容編集</h3>
+      <form id="myForm">
+            <div id="form-container1">
+              <!-- 最初の入力グループ -->
+              <div class="input-group" id="input-group-1">
+                <input type="text" class="home-other" placeholder="賃家賃地等の別">
+                <input type="text" class="how-use" placeholder="用途">
+                <input type="text" class="where-address" placeholder="不動産の所在地">
+                <input type="text" class="your-address" placeholder="賃借人の住所・氏名">
+
+                <div>
+                  <label>自：</label>
+                  <select name="start_year_1" class="start-year">
+                    <option value="">年号</option>
+                    <option value="8">令和8年</option>
+                    <option value="7">令和7年</option>
+                    <option value="6">令和6年</option>
+                    <option value="5">令和5年</option>
+                    <option value="4">令和4年</option>
+                    <option value="3">令和3年</option>
+                    <option value="2">令和2年</option>
+                    <option value="1">令和元年</option>
+                    <option value="31">平成31年</option>
+                    <option value="30">平成30年</option>
+                  </select>
+
+                  <div class="select-kinds-start">
+                    <label><input type="radio" name="kind_start_1" class="kind-radio-none" value="01" checked>範囲なし</label>
+                    <label><input type="radio" name="kind_start_1" class="kind-radio-range" value="02">範囲あり</label>
+
+                    <div class="radio-single-start">
+                      <select name="SM_1_1" class="start-month-single">
+                        <option value="">月</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                      </select>
+                    </div>
+
+                    <div class="radio-range-start">
+                      <select name="SM_1_2" class="start-month-range-from">
+                        <option value="">月</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                      </select>
+                      <p>～</p>
+                      <select name="EM_1_3" class="start-month-range-to">
+                        <option value="">月</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label>至：</label>
+                  <div class="select-kinds-end">
+                    <label><input type="radio" name="kind_end_1" class="kind-radio-none" value="03" checked>範囲なし</label>
+                    <label><input type="radio" name="kind_end_1" class="kind-radio-range" value="04">範囲あり</label>
+
+                    <div class="radio-single-end">
+                      <select name="SM_1_3" class="end-month-single">
+                        <option value="">月</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                      </select>
+                    </div>
+
+                    <div class="radio-range-end">
+                      <select name="SM_1_4" class="end-month-range-from">
+                        <option value="">月</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                      </select>
+                      <p>～</p>
+                      <select name="EM_1_5" class="end-month-range-to">
+                        <option value="">月</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pay-list">
+                  <div class="pay-item">
+                    <label>月額</label>
+                    <input type="text" class="month-pay">
+                    <label>倍数</label>
+                    <select class="multiplier">
+                      <option value="1">×1</option>
+                      <option value="2">×2</option>
+                      <option value="3">×3</option>
+                      <option value="4">×4</option>
+                      <option value="5">×5</option>
+                      <option value="6">×6</option>
+                      <option value="7">×7</option>
+                      <option value="8">×8</option>
+                      <option value="9">×9</option>
+                      <option value="10">×10</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <button type="button" class="add-pay-btn">月額を追加</button>
+                </div>
+
+                <div>
+                  <label>年額</label>
+                  <input type="text" class="years-pay">
+                </div>
+
+                <div>
+                  <label>礼金</label>
+                  <input type="text" class="thank-pay">
+                </div>
+
+                <div>
+                  <button type="button" class="remove-btn">削除</button>
+                </div>
+              </div>
+            </div>
+
+          <button type="button" id="add-btn">グループを追加</button>
+      </form>
+      <button type="button" id="create-btn">作成</button>
+    </div>
+
+    <div id="print-view" style="display: none;">
+      <div style="margin-bottom: 12px;">
+        <button type="button" id="back-to-edit-btn">編集に戻る</button>
+        <button type="button" id="print-pdf-btn">印刷する</button>
+        <a id="open-pdf-tab" href="#" target="_blank" rel="noopener" style="margin-left: 8px;">別タブで開く</a>
+      </div>
+
+      <iframe
+        id="preview"
+        width="100%"
+        height="750px"
+        style="border: 1px solid #ccc;"
+      ></iframe>
+    </div>
+
+
+    <script type="module" src="/src/front.js"></script>
+  </body>
+
+</html>
